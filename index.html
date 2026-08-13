@@ -1,12 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="manifest" href="/manifest.json">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Full Screen App</title>
+    <title>Full Screen App with Voice</title>
     <style>
         body, html {
             margin: 0;
@@ -21,7 +18,6 @@
             align-items: center;
         }
         
-        /* The overlay button that the user MUST click */
         #fullscreen-overlay {
             position: fixed;
             top: 0;
@@ -49,15 +45,20 @@
 
     <div id="app-content">
         <h2>Welcome to the App!</h2>
-        <p>You are now in full screen (if supported by your device).</p>
+        <p>You are now in full screen and the browser just spoke to you.</p>
     </div>
 
     <script>
         const overlay = document.getElementById('fullscreen-overlay');
-        const element = document.documentElement; // Gets the <html> element
+        const element = document.documentElement; 
 
         overlay.addEventListener('click', () => {
-            // Request full screen with cross-browser fallbacks
+            
+            // 1. Trigger the built-in browser voice
+            const message = new SpeechSynthesisUtterance("Hi, how are you?");
+            window.speechSynthesis.speak(message);
+
+            // 2. Request full screen
             if (element.requestFullscreen) {
                 element.requestFullscreen();
             } else if (element.mozRequestFullScreen) { /* Firefox */
@@ -68,7 +69,7 @@
                 element.msRequestFullscreen();
             }
             
-            // Hide the overlay so the user can see your app
+            // 3. Hide the overlay
             overlay.style.display = 'none';
         });
     </script>
